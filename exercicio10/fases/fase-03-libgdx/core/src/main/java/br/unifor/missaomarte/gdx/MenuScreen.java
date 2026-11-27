@@ -1,0 +1,49 @@
+package br.unifor.missaomarte.gdx;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputAdapter;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+public final class MenuScreen extends TelaBase {
+    private String aviso = "";
+    public MenuScreen(MissaoMarteGame jogo) { super(jogo); }
+
+    @Override public void show() {
+        super.show();
+        Gdx.input.setInputProcessor(new InputAdapter() {
+            @Override public boolean keyDown(int keycode) {
+                switch (keycode) {
+                    case Input.Keys.NUM_1: case Input.Keys.NUMPAD_1: jogo.setScreen(new NovaPartidaScreen(jogo)); return true;
+                    case Input.Keys.NUM_2: case Input.Keys.NUMPAD_2: jogo.setScreen(new RankingScreen(jogo, null)); return true;
+                    case Input.Keys.NUM_3: case Input.Keys.NUMPAD_3:
+                        try { jogo.repositorio().limpar(); aviso = "Ranking limpo."; }
+                        catch (RuntimeException e) { aviso = "Nao foi possivel limpar o ranking."; }
+                        return true;
+                    case Input.Keys.NUM_4: case Input.Keys.NUMPAD_4: Gdx.app.exit(); return true;
+                    default: return false;
+                }
+            }
+        });
+    }
+
+    @Override public void render(float delta) {
+        Gdx.gl.glClearColor(0.035f, 0.07f, 0.13f, 1f);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        prepararQuadro();
+        SpriteBatch batch = jogo.batch(); batch.begin();
+        jogo.fonte().getData().setScale(1.5f);
+        jogo.fonte().setColor(Color.CYAN);
+        jogo.fonte().draw(batch, "MISSAO MARTE", 285, 475);
+        jogo.fonte().getData().setScale(1f); jogo.fonte().setColor(Color.WHITE);
+        jogo.fonte().draw(batch, "1  Nova partida", 320, 390);
+        jogo.fonte().draw(batch, "2  Ranking", 320, 350);
+        jogo.fonte().draw(batch, "3  Limpar ranking", 320, 310);
+        jogo.fonte().draw(batch, "4  Sair", 320, 270);
+        jogo.fonte().setColor(Color.LIGHT_GRAY);
+        jogo.fonte().draw(batch, aviso, 320, 210);
+        batch.end();
+    }
+}
