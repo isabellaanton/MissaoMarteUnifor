@@ -1,0 +1,3 @@
+rootProject.name = 'missao-marte-libgdx'
+include 'core'
+include 'lwjgl3'
