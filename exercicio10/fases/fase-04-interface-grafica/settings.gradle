@@ -1,0 +1,4 @@
+rootProject.name = 'missao-marte-fase-04'
+include 'core'
+include 'lwjgl3'
+
