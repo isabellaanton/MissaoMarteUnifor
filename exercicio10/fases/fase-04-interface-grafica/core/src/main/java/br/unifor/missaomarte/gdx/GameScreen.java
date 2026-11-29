@@ -113,9 +113,9 @@ public final class GameScreen extends TelaBase {
     @Override public void render(float delta) {
         tempoVisual += delta;
         explosaoRestante = Math.max(0f, explosaoRestante - delta);
-        Gdx.gl.glClearColor(0.025f, 0.045f, 0.08f, 1f); Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT); prepararQuadro();
+        Gdx.gl.glClearColor(0.024f, 0.071f, 0.129f, 1f); Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT); prepararQuadro();
         jogo.batch().begin();
-        jogo.batch().draw(jogo.recursos().quadro(Imagem.FUNDO), 0, 0, 800, 600);
+        jogo.batch().draw(jogo.recursos().quadro(Imagem.FUNDO), 0, 75, 800, 450);
         jogo.batch().end();
         desenharMapa();
         jogo.batch().begin(); jogo.fonte().setColor(Color.WHITE);

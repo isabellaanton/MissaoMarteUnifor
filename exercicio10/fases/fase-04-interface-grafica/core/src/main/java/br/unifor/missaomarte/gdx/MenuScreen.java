@@ -33,11 +33,11 @@ public final class MenuScreen extends TelaBase {
     }
 
     @Override public void render(float delta) {
-        Gdx.gl.glClearColor(0.035f, 0.07f, 0.13f, 1f);
+        Gdx.gl.glClearColor(0.024f, 0.071f, 0.129f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         prepararQuadro();
         SpriteBatch batch = jogo.batch(); batch.begin();
-        batch.draw(jogo.recursos().quadro(Imagem.FUNDO), 0, 0, 800, 600);
+        batch.draw(jogo.recursos().quadro(Imagem.FUNDO), 0, 75, 800, 450);
         jogo.fonte().setColor(new Color(0, 0, 0, 0.72f));
         jogo.fonte().draw(batch, "MISSAO MARTE", 282, 480);
         jogo.fonte().getData().setScale(1.5f);
