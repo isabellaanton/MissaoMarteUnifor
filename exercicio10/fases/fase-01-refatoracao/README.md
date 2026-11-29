@@ -6,7 +6,7 @@ repositório) permanece intacta para comparação.
 ## Estrutura
 
 ```
-fase-1-refatoracao/
+exercicio10/fases/fase-01-refatoracao/
 ├── docs/
 │   ├── A1-analise-de-acoplamento.md
 │   ├── A2-organizacao-em-pacotes.md
@@ -27,9 +27,10 @@ A organização segue o layout padrão do Gradle (`src/main/java`, `src/test/jav
 
 ## Executar o jogo
 
-Dentro de `fase-1-refatoracao`:
+Na raiz do repositório:
 
 ```powershell
+Set-Location "exercicio10\fases\fase-01-refatoracao"
 .\gradlew.bat run
 ```
 
