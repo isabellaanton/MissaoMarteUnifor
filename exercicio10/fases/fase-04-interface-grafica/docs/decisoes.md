@@ -6,7 +6,8 @@ A Fase 4 é um projeto Gradle separado no mesmo nível das Fases 0 a 7. Ela reap
 
 ## Interface
 
-- O cenário, o solo e os sprites personalizados ficam em `core/assets/imagens`, carregados por `Recursos` usando `AssetManager`.
+- O fundo espacial, o solo e os sprites personalizados ficam em `core/assets/imagens`, carregados por `Recursos` usando `AssetManager`. O fundo mantém sua proporção original de 16:9.
+- Os três tipos de passageiro usam poses diferentes dos astronautas enviados pela autora.
 - O mapa mantém a grade e as posições do jogo por turnos, mas desenha texturas e sprites no lugar dos blocos e letras.
 - O HUD mostra vidas e lugares disponíveis com ícones, mantendo também pontuação, dificuldade, movimentos e mensagens.
 - As animações são limitadas à propulsão, ao pulso da base e a um breve efeito de colisão.

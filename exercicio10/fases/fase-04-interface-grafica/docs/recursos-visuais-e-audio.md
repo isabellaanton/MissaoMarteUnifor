@@ -6,12 +6,13 @@ Os arquivos ficam em `core/assets/imagens` e são carregados pelo enum `Imagem`.
 
 | Recurso | Uso | Origem/formato |
 | --- | --- | --- |
-| `fundo-marte-isabela.jpg` | Fundo das telas | Paisagem de Marte enviada pela autora |
+| `fundo-estrelado-isabela.png` | Fundo das telas | Céu estrelado enviado pela autora, mantido na proporção 16:9 |
 | `terreno-isabela.png` | Textura das células do mapa | Textura de solo enviada pela autora |
 | `nave-jogadora-isabela.png` | Nave controlada | Recorte do atlas de naves enviado pela autora; PNG transparente, 48 × 48 |
 | `inimigo-isabela.png` | Inimigo | Disco voador enviado pela autora; fundo removido, PNG 48 × 48 |
 | `asteroide-isabela.png` | Obstáculo | Asteroide enviado pela autora; fundo removido, PNG 48 × 48 |
-| `passageiro-astronauta-isabela.png` | Passageiro astronauta | Astronauta enviado pela autora; fundo removido, PNG 48 × 48 |
+| `passageiro-astronauta-1-isabela.png`, `-2-`, `-3-` | Passageiros nas três classes | Três poses recortadas do atlas de astronautas enviado pela autora, PNG transparente 48 × 48 |
+| `passageiro-astronauta-4-isabela.png` | Pose adicional | Quarta pose do mesmo atlas, preservada para uso futuro |
 | `propulsor.png`, `base.png` | Propulsão e plataforma de pouso | Sprites gerados localmente; 4 quadros horizontais cada |
 | `passageiro_*.png`, `desconhecido.png` | Personagens e estado desconhecido | Sprites gerados localmente, 48 × 48 |
 | `explosao.png`, `brilho.png` | Efeitos visuais disponíveis | Faixas geradas localmente, 6 e 5 quadros |

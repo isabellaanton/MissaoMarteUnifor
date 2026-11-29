@@ -1,6 +1,6 @@
 # Fase 4 — Interface gráfica
 
-Evolução da Fase 3 com arte em sprites, cenário de Marte, HUD e áudio. As regras por turnos, pontuação e ranking continuam reaproveitando o domínio da Fase 2.
+Evolução da Fase 3 com arte em sprites, fundo espacial, HUD e áudio. As regras por turnos, pontuação e ranking continuam reaproveitando o domínio da Fase 2.
 
 ## Executar
 
@@ -28,7 +28,7 @@ Use `-Dmissaomarte.semente=<número>` para escolher outra semente e `-Dmissaomar
 
 ## Recursos visuais e sonoros
 
-- Cenário de Marte, textura do solo, nave, inimigo, passageiro astronauta e asteroide derivados das imagens fornecidas para o projeto, com remoção do fundo nos sprites que precisavam de transparência e redimensionamento para o jogo.
+- Fundo espacial estrelado, textura do solo, nave, disco voador, astronautas passageiros e asteroide derivados das imagens fornecidas para o projeto, com remoção do fundo nos sprites que precisavam de transparência e redimensionamento para o jogo.
 - Base, demais passageiros, ícones do HUD, efeitos de brilho e explosão gerados localmente pelo projeto.
 - Efeitos de movimento, seleção, embarque, entrega, colisão, vitória e derrota, mais música em loop. O áudio pode ser desativado pela opção de execução ou tecla `M`.
 - O jogo mantém animação leve na propulsão e na base; os demais elementos ficam estáticos.
