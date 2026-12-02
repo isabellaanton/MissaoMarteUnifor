@@ -10,7 +10,7 @@ O que mudou em relação à Fase 6:
 - **Layout responsivo:** a tela da partida se adapta a paisagem, retrato e tamanhos de tela (4:3, 16:9, 20:9), com alvos de toque de pelo menos 48 dp, margens para recortes e texto que cresce no celular.
 - **Arte do jogo:** o fundo é uma ilustração original em pixel art de Marte. Nave, asteroide, inimigo e passageiros reutilizam os sprites enviados pela equipe na Fase 6; os arquivos ficam separados dos assets procedurais para que o gerador não os sobrescreva.
 - **Tipografia:** textos renderizados com IBM Plex Sans via FreeType, incluindo acentos em português e escala de alta resolução para telas desktop e Android.
-- **Apresentação:** relatório HTML navegável em oito slides, com tópicos de apoio e sem falas roteirizadas. A cópia portátil, com imagens incorporadas, está em `docs/relatorio-apresentacao-whatsapp.html`.
+- **Apresentação:** relatório HTML navegável em oito slides, com tópicos de apoio e sem falas roteirizadas. A cópia portátil, com imagens incorporadas, está em `docs/relatorio-apresentacao.html`.
 
 O servidor é **idêntico** ao da Fase 6 (conferido por hash).
 
@@ -122,6 +122,6 @@ O resto (menu, entrada, ranking, servidor) é como na Fase 6.
 - [Enunciado para o aluno](docs/fase-07-enunciado.md)
 - [Tutorial](docs/fase-07-tutorial.md)
 - [Relatório técnico para apresentação](docs/relatorio-tecnico.html)
-- [Relatório HTML portátil para compartilhamento](docs/relatorio-apresentacao-whatsapp.html)
+- [Relatório HTML portátil para compartilhamento](docs/relatorio-apresentacao.html)
 - [Arte e créditos](docs/arte-e-creditos.md)
 - A fonte IBM Plex Sans e sua licença OFL ficam em `cliente/core/assets/fontes/`.
