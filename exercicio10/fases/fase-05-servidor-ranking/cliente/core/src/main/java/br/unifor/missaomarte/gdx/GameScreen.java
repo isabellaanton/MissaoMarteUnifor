@@ -136,35 +136,38 @@ public final class GameScreen extends TelaBase {
     @Override public void render(float delta) {
         tempoVisual += delta;
         explosaoRestante = Math.max(0f, explosaoRestante - delta);
-        Gdx.gl.glClearColor(0.024f, 0.071f, 0.129f, 1f); Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT); prepararQuadro();
-        jogo.batch().begin();
-        jogo.batch().draw(jogo.recursos().quadro(Imagem.FUNDO), 0, 75, 800, 450);
-        jogo.batch().end();
+        fundoEspacial(); painel(418, 57, 365, 500);
         desenharMapa();
-        jogo.batch().begin(); jogo.fonte().setColor(Color.WHITE);
+        jogo.batch().begin(); jogo.fonte().setColor(new Color(0.90f, 0.96f, 1f, 1f));
         Missao m = partida.getMissao(); Nave n = m.getNave();
         String estado = partida.getEstado() == EstadoPartida.VITORIA ? "VITORIA" : partida.getEstado() == EstadoPartida.DERROTA ? "GAME OVER" : "EM ANDAMENTO";
         int x = 440, y = 555, passo = 25;
-        texto(x, y, "MISSAO MARTE"); y -= passo * 2;
-        texto(x, y, "Piloto: " + piloto); y -= passo;
-        texto(x, y, "Dificuldade: " + dificuldade.getRotulo()); y -= passo;
+        jogo.fonte().setColor(new Color(0.35f, 0.94f, 1f, 1f));
+        texto(x, y, "FLIGHT DECK  //  MARS"); y -= passo * 2;
+        jogo.fonte().setColor(new Color(0.63f, 0.77f, 0.91f, 1f));
+        texto(x, y, "PILOTO  " + piloto); y -= passo;
+        texto(x, y, "RISCO  " + dificuldade.getRotulo().toUpperCase()); y -= passo;
         texto(x, y, "VIDAS");
         for (int i = 0; i < 3; i++) jogo.batch().draw(jogo.recursos().quadro(i < n.getVidas() ? Imagem.VIDA : Imagem.VIDA_VAZIA), x + 67 + i * 27, y - 18, 22, 22);
         y -= passo;
-        texto(x, y, "Pontos: " + partida.getPontuacao()); y -= passo;
-        texto(x, y, "A BORDO");
+        jogo.fonte().setColor(new Color(0.35f, 0.94f, 1f, 1f));
+        texto(x, y, "PONTUACAO  " + partida.getPontuacao()); y -= passo;
+        texto(x, y, "TRIPULACAO");
         for (int i = 0; i < n.getCapacidade(); i++) jogo.batch().draw(jogo.recursos().quadro(i < n.getPassageiros().size() ? Imagem.PASSAGEIRO : Imagem.VAGA), x + 74 + i * 27, y - 18, 22, 22);
         texto(x + 180, y, n.getPassageiros().size() + "/" + n.getCapacidade()); y -= passo;
-        texto(x, y, "Entregues: " + n.getPassageiros().size() + "/" + dificuldade.getQuantidadePassageiros()); y -= passo;
-        texto(x, y, "No mapa: " + m.passageirosRestantes()); y -= passo;
-        texto(x, y, "Movimentos: " + partida.getMovimentos()); y -= passo * 2;
-        texto(x, y, "Estado: " + estado); y -= passo * 2;
+        jogo.fonte().setColor(new Color(0.83f, 0.88f, 0.96f, 1f));
+        texto(x, y, "RESGATADOS  " + n.getPassageiros().size() + "/" + dificuldade.getQuantidadePassageiros()); y -= passo;
+        texto(x, y, "NO SETOR  " + m.passageirosRestantes()); y -= passo;
+        texto(x, y, "MOVIMENTOS  " + partida.getMovimentos()); y -= passo * 2;
+        jogo.fonte().setColor(partida.emAndamento() ? new Color(0.32f, 0.94f, 0.70f, 1f) : new Color(1f, 0.55f, 0.63f, 1f));
+        texto(x, y, "STATUS  " + estado); y -= passo * 2;
         for (String msg : mensagens) { texto(x, y, msg); y -= passo; }
         if (!avisoServidor.isEmpty()) { jogo.fonte().setColor(Color.GOLD); texto(x, y, avisoServidor); y -= passo; }
         y -= passo;
         jogo.fonte().setColor(Color.LIGHT_GRAY);
-        texto(x, y, "WASD/setas mover | E embarcar"); y -= passo;
-            texto(x, y, jogo.sessao() != null && !partidaEnviada ? "R reenviar resultado | M som" : "Q/ESC sair | M som");
+        texto(x, y, "WASD / SETAS  mover   E  embarcar"); y -= passo;
+        texto(x, y, jogo.sessao() != null && !partidaEnviada ? "R  reenviar resultado" : "Q / ESC  sair");
+        texto(x, y - passo, "M  alternar audio");
         if (!partida.emAndamento()) {
             jogo.fonte().setColor(Color.GOLD);
             texto(440, 75, partida.getEstado() == EstadoPartida.VITORIA ? "Enter: ranking" : "Enter: menu");
@@ -186,7 +189,7 @@ public final class GameScreen extends TelaBase {
         jogo.batch().draw(jogo.recursos().quadro(Imagem.NAVE), px, py, c / 2, c / 2, c, c, 1, 1, angulo);
         if (explosaoRestante > 0f) jogo.batch().draw(jogo.recursos().quadro(Imagem.EXPLOSAO, 0.42f - explosaoRestante, 0.07f), px - 7, py - 7, c + 14, c + 14);
         jogo.batch().end();
-        ShapeRenderer formas = jogo.formas(); formas.begin(ShapeRenderer.ShapeType.Line); formas.setColor(new Color(0.48f, 0.68f, 0.84f, 0.48f));
+        ShapeRenderer formas = jogo.formas(); formas.begin(ShapeRenderer.ShapeType.Line); formas.setColor(new Color(0.24f, 0.72f, 0.95f, 0.48f));
         for (int y = limites.minY(); y <= limites.maxY(); y++) for (int x = limites.minX(); x <= limites.maxX(); x++) formas.rect(geometria.xCanto(x), geometria.yCanto(y), c, c);
         formas.end();
     }

@@ -79,20 +79,30 @@ public final class RankingScreen extends TelaBase {
     }
 
     @Override public void render(float delta) {
-        Gdx.gl.glClearColor(0.035f, 0.07f, 0.13f, 1f); Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT); prepararQuadro();
+        fundoEspacial(); painel(70, 55, 660, 500);
         jogo.batch().begin(); jogo.fonte().setColor(Color.CYAN);
         String titulo = jogo.sessao() == null ? "RANKING LOCAL TOP 5" : historico ? "MEU HISTÓRICO" : "RANKING GLOBAL TOP 10";
-        jogo.fonte().draw(jogo.batch(), titulo, 285, 540); jogo.fonte().setColor(Color.WHITE);
-        int y = 480, pos = 1;
+        jogo.fonte().getData().setScale(1.65f);
+        jogo.fonte().draw(jogo.batch(), titulo, 205, 510); jogo.fonte().getData().setScale(1f);
+        jogo.fonte().setColor(new Color(0.55f, 0.76f, 0.90f, 1f));
+        jogo.fonte().draw(jogo.batch(), "POSICAO     PILOTO / RESULTADO", 135, 465);
+        jogo.fonte().setColor(Color.WHITE);
+        int y = 425, pos = 1;
         if (jogo.sessao() == null && rankingLocal != null) {
             for (EntradaRanking entrada : rankingLocal.getEntradas()) {
-                jogo.fonte().draw(jogo.batch(), pos++ + ". " + entrada.nome() + " - " + entrada.pontuacao() + " pts (" + entrada.dificuldade().getRotulo() + ")", 180, y); y -= 34;
+                jogo.fonte().setColor(new Color(0.73f, 0.48f, 1f, 1f));
+                jogo.fonte().draw(jogo.batch(), String.format("%02d", pos++), 140, y);
+                jogo.fonte().setColor(Color.WHITE);
+                jogo.fonte().draw(jogo.batch(), entrada.nome() + "   |   " + entrada.pontuacao() + " PTS   |   " + entrada.dificuldade().getRotulo(), 205, y); y -= 48;
             }
         } else {
-            for (String linha : linhas) { jogo.fonte().draw(jogo.batch(), linha, 55, y); y -= 34; }
+            for (String linha : linhas) {
+                jogo.fonte().setColor(new Color(0.73f, 0.48f, 1f, 1f)); jogo.fonte().draw(jogo.batch(), String.format("%02d", pos++), 140, y);
+                jogo.fonte().setColor(Color.WHITE); jogo.fonte().draw(jogo.batch(), linha, 205, y); y -= 48;
+            }
         }
-        if (pos == 1 && linhas.isEmpty()) { jogo.fonte().setColor(Color.LIGHT_GRAY); jogo.fonte().draw(jogo.batch(), aviso, 175, y); }
+        if (pos == 1 && linhas.isEmpty()) { jogo.fonte().setColor(Color.LIGHT_GRAY); jogo.fonte().draw(jogo.batch(), aviso, 160, y); }
         if (resumo != null) { y -= 30; jogo.fonte().setColor(Color.GOLD); jogo.fonte().draw(jogo.batch(), "Missão concluída: " + resumo.pontuacao() + " pontos, " + resumo.movimentos() + " movimentos, " + resumo.tempoSegundos() + " s", 105, y); }
-        jogo.fonte().setColor(Color.LIGHT_GRAY); jogo.fonte().draw(jogo.batch(), "Enter ou Esc: menu", 310, 70); jogo.batch().end();
+        jogo.fonte().setColor(new Color(0.55f, 0.76f, 0.90f, 1f)); jogo.fonte().draw(jogo.batch(), "ENTER / ESC  VOLTAR AO MENU", 265, 82); jogo.batch().end();
     }
 }

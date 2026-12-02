@@ -45,13 +45,21 @@ public final class NovaPartidaScreen extends TelaBase {
     }
 
     @Override public void render(float delta) {
-        Gdx.gl.glClearColor(0.035f, 0.07f, 0.13f, 1f); Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT); prepararQuadro();
-        jogo.batch().begin(); jogo.fonte().setColor(Color.WHITE);
-        jogo.fonte().draw(jogo.batch(), "NOVA PARTIDA", 310, 455);
-        jogo.fonte().draw(jogo.batch(), jogo.sessao() == null ? "Piloto: " + piloto + "_" : "Conta: " + piloto, 245, 380);
-        jogo.fonte().draw(jogo.batch(), "Dificuldade: <  " + niveis[nivel].getRotulo() + "  >", 270, 320);
-        jogo.fonte().setColor(Color.LIGHT_GRAY); jogo.fonte().draw(jogo.batch(), aviso, 260, 250);
-        jogo.fonte().draw(jogo.batch(), "Setas mudam a dificuldade | Enter inicia | Esc volta", 170, 170);
+        fundoEspacial(); painel(150, 105, 500, 405);
+        jogo.batch().begin(); jogo.fonte().setColor(new Color(0.35f, 0.94f, 1f, 1f));
+        jogo.fonte().getData().setScale(1.8f);
+        jogo.fonte().draw(jogo.batch(), "PREPARAR MISSAO", 270, 455);
+        jogo.fonte().getData().setScale(1f);
+        jogo.fonte().setColor(new Color(0.60f, 0.78f, 0.92f, 1f));
+        jogo.fonte().draw(jogo.batch(), "PILOTO", 220, 375);
+        jogo.fonte().setColor(Color.WHITE);
+        jogo.fonte().draw(jogo.batch(), jogo.sessao() == null ? "[ " + piloto + "_ ]" : "[ " + piloto + " ]", 220, 345);
+        jogo.fonte().setColor(new Color(0.60f, 0.78f, 0.92f, 1f));
+        jogo.fonte().draw(jogo.batch(), "NIVEL DE RISCO", 220, 290);
+        jogo.fonte().setColor(new Color(0.73f, 0.48f, 1f, 1f));
+        jogo.fonte().draw(jogo.batch(), "<   " + niveis[nivel].getRotulo().toUpperCase() + "   >", 220, 258);
+        jogo.fonte().setColor(Color.LIGHT_GRAY); jogo.fonte().draw(jogo.batch(), aviso, 220, 205);
+        jogo.fonte().draw(jogo.batch(), "← / → selecionar     ENTER iniciar     ESC voltar", 175, 145);
         jogo.batch().end();
     }
 }

@@ -71,14 +71,23 @@ public final class ContaScreen extends TelaBase {
     }
 
     @Override public void render(float delta) {
-        Gdx.gl.glClearColor(0.02f, 0.06f, 0.12f, 1); Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT); prepararQuadro();
-        jogo.batch().begin(); jogo.fonte().setColor(Color.CYAN);
-        jogo.fonte().draw(jogo.batch(), cadastro ? "CRIAR CONTA" : "ENTRAR", 335, 470);
+        fundoEspacial(); painel(150, 105, 500, 405);
+        jogo.batch().begin(); jogo.fonte().setColor(new Color(0.35f, 0.94f, 1f, 1f));
+        jogo.fonte().getData().setScale(1.8f);
+        jogo.fonte().draw(jogo.batch(), cadastro ? "NOVA IDENTIDADE" : "ACESSO DA TRIPULACAO", 205, 455);
+        jogo.fonte().getData().setScale(1f);
+        jogo.fonte().setColor(new Color(0.60f, 0.78f, 0.92f, 1f));
+        jogo.fonte().draw(jogo.batch(), "IDENTIFICACAO", 220, 375);
         jogo.fonte().setColor(Color.WHITE);
-        jogo.fonte().draw(jogo.batch(), "Nome: " + nome + (campoSenha ? "" : "_"), 235, 390);
-        jogo.fonte().draw(jogo.batch(), "Senha: " + "*".repeat(senha.length()) + (campoSenha ? "_" : ""), 235, 340);
-        jogo.fonte().setColor(Color.LIGHT_GRAY); jogo.fonte().draw(jogo.batch(), aviso, 130, 250);
-        jogo.fonte().draw(jogo.batch(), "Tab alterna campo | C cadastro/login | Enter confirma | Esc volta", 90, 150);
+        jogo.fonte().draw(jogo.batch(), "[ " + nome + (campoSenha ? "" : "_") + " ]", 220, 345);
+        jogo.fonte().setColor(new Color(0.60f, 0.78f, 0.92f, 1f));
+        jogo.fonte().draw(jogo.batch(), "CHAVE DE ACESSO", 220, 295);
+        jogo.fonte().setColor(Color.WHITE);
+        jogo.fonte().draw(jogo.batch(), "[ " + "*".repeat(senha.length()) + (campoSenha ? "_" : "") + " ]", 220, 265);
+        jogo.fonte().setColor(new Color(0.73f, 0.48f, 1f, 1f));
+        jogo.fonte().draw(jogo.batch(), aguardando ? "CONECTANDO AO CENTRO DE COMANDO..." : aviso, 185, 205);
+        jogo.fonte().setColor(Color.LIGHT_GRAY);
+        jogo.fonte().draw(jogo.batch(), "TAB campo   C alternar modo   ENTER confirmar   ESC voltar", 160, 145);
         jogo.batch().end();
     }
 }

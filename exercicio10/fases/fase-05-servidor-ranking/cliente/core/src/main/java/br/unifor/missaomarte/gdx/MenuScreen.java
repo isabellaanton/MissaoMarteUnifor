@@ -41,27 +41,32 @@ public final class MenuScreen extends TelaBase {
     }
 
     @Override public void render(float delta) {
-        Gdx.gl.glClearColor(0.024f, 0.071f, 0.129f, 1f);
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-        prepararQuadro();
+        fundoEspacial(); painel(190, 48, 420, 500);
         SpriteBatch batch = jogo.batch(); batch.begin();
-        batch.draw(jogo.recursos().quadro(Imagem.FUNDO), 0, 75, 800, 450);
-        jogo.fonte().setColor(new Color(0, 0, 0, 0.72f));
-        jogo.fonte().draw(batch, "MISSAO MARTE", 282, 480);
-        jogo.fonte().getData().setScale(1.5f);
-        jogo.fonte().setColor(Color.CYAN);
-        jogo.fonte().draw(batch, "MISSAO MARTE", 285, 475);
-        jogo.fonte().getData().setScale(1f); jogo.fonte().setColor(Color.WHITE);
+        jogo.fonte().getData().setScale(2.2f);
+        jogo.fonte().setColor(new Color(0.35f, 0.94f, 1f, 1f));
+        jogo.fonte().draw(batch, "MARTE // 2049", 265, 495);
+        jogo.fonte().getData().setScale(1f);
+        jogo.fonte().setColor(new Color(0.58f, 0.72f, 0.88f, 1f));
+        jogo.fonte().draw(batch, "CENTRO DE COMANDO  •  UNIFOR", 273, 462);
         boolean autenticado = jogo.sessao() != null;
-        jogo.fonte().draw(batch, "1  Nova partida", 320, 390);
-        jogo.fonte().draw(batch, autenticado ? "2  Ranking global" : "2  Ranking local", 320, 350);
-        jogo.fonte().draw(batch, autenticado ? "3  Historico de partidas" : "3  Limpar ranking local", 320, 310);
-        if (autenticado) jogo.fonte().draw(batch, "4  Sair da conta", 320, 270);
-        else jogo.fonte().draw(batch, "4  Entrar / criar conta", 320, 270);
-        jogo.fonte().draw(batch, autenticado ? "5  Sair do jogo" : "5  Sair", 320, 230);
-        jogo.fonte().setColor(Color.LIGHT_GRAY);
-        jogo.fonte().draw(batch, aviso, 320, 190);
-        jogo.fonte().draw(batch, "M  Som: " + (jogo.sons().mudo() ? "desligado" : "ligado"), 320, 180);
+        String[] opcoes = {"NOVA MISSAO", autenticado ? "RANKING GLOBAL" : "RANKING LOCAL",
+                autenticado ? "HISTORICO DE VOOS" : "LIMPAR RANKING LOCAL",
+                autenticado ? "SAIR DA CONTA" : "ENTRAR / CRIAR CONTA", "ENCERRAR JOGO"};
+        int[] teclas = {1, 2, 3, 4, 5};
+        for (int i = 0; i < opcoes.length; i++) {
+            float y = 390 - i * 58;
+            jogo.fonte().setColor(i == 0 ? new Color(0.30f, 0.94f, 1f, 1f) : Color.WHITE);
+            jogo.fonte().draw(batch, "0" + teclas[i], 265, y);
+            jogo.fonte().setColor(new Color(0.08f, 0.65f, 0.84f, 1f));
+            jogo.fonte().draw(batch, ">", 305, y);
+            jogo.fonte().setColor(Color.WHITE);
+            jogo.fonte().draw(batch, opcoes[i], 330, y);
+        }
+        jogo.fonte().setColor(new Color(0.70f, 0.47f, 1f, 1f));
+        jogo.fonte().draw(batch, aviso, 245, 90);
+        jogo.fonte().setColor(new Color(0.59f, 0.72f, 0.84f, 1f));
+        jogo.fonte().draw(batch, "M  AUDIO " + (jogo.sons().mudo() ? "OFF" : "ON"), 330, 65);
         batch.end();
     }
 }
