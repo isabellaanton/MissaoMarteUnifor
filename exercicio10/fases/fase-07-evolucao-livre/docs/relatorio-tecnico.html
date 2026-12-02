@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Relatório de apresentação do projeto Missão Marte Unifor, com tópicos de apoio e sem falas roteirizadas.">
+  <title>Missão Marte — apresentação</title>
+  <style>
+    :root{color-scheme:light;--bg:#e9edf1;--panel:#fff;--line:#d5dbe2;--ink:#202b38;--muted:#5c6875;--blue:#286080;--mars:#bf5537;--teal:#267d80}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:clamp(18px,1.7vw,23px)/1.5 "Segoe UI",Arial,sans-serif;overflow:hidden}
+    .top{position:fixed;inset:0 0 auto;height:4px;background:#d8dee5;z-index:3}.progress{height:100%;width:0;background:var(--mars)}
+    .deck{height:100dvh;display:grid;place-items:center;padding:clamp(18px,4vw,60px)}.slide{display:none;width:min(1280px,100%);height:min(780px,90dvh);padding:clamp(30px,5vw,76px);position:relative;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 28px #26344212}
+    .slide.active{display:flex;flex-direction:column;justify-content:center}
+    .kicker{color:var(--mars);font-size:.68em;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.num{position:absolute;right:30px;top:24px;color:var(--muted);font-size:.66em}
+    h1{font-size:clamp(54px,8vw,108px);line-height:1;letter-spacing:-.04em;margin:.15em 0;color:#263b4d}h2{font-size:clamp(38px,5.4vw,68px);line-height:1.08;letter-spacing:-.035em;margin:.2em 0 .4em;color:#263b4d}h3{font-size:1.02em;color:#263b4d;margin:.2em 0 .4em}p{margin:.45em 0 .75em}.lead{font-size:1.15em;color:#394957;max-width:950px}.subtle{color:var(--muted);font-size:.82em}.accent{color:var(--blue)}.pink{color:var(--mars)}.slide:first-child h1{color:var(--mars)}.slide:first-child .lead{border-left:3px solid var(--blue);padding-left:16px}
+    .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid var(--line);border-top:3px solid var(--blue);background:#f5f8fa;border-radius:6px;padding:18px 20px}.cols .card:nth-child(even){border-top-color:var(--mars)}.card p{font-size:.84em}.tag{display:inline-block;color:var(--blue);background:#eaf2f7;font-size:.72em;font-weight:600;padding:4px 9px;margin:5px 8px 0 0;border-radius:3px}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{padding:14px 15px;border-left:3px solid var(--mars);background:#fbf3ef}.step:nth-child(even){border-left-color:var(--blue);background:#eef4f8}.step b{display:block;color:#263b4d;font-size:.83em}.step span{font-size:.72em;color:var(--muted)}
+    .art{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:12px;align-items:center}.art img{width:100%;height:165px;object-fit:contain;background:#f4f6f8;border:1px solid var(--line);border-radius:4px;padding:8px}.art .bg{height:250px;object-fit:cover}.art figure{margin:0;text-align:center;color:var(--muted);font-size:.7em}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks div{padding:14px 16px;background:#eef4f8;border-left:3px solid var(--blue);font-size:.82em}.checks div:nth-child(even){background:#fbf3ef;border-left-color:var(--mars)}.checks b{color:var(--blue)}
+    .controls{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:7px 10px;background:#fff;border:1px solid var(--line);border-radius:6px;z-index:4;font-size:14px;box-shadow:0 3px 12px #26344218}.controls button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 14px;font:inherit;cursor:pointer}.controls button:hover{background:#f0f3f6}#counter{min-width:64px;text-align:center;color:var(--muted)}
+    .foot{position:absolute;left:clamp(30px,5vw,76px);bottom:24px;color:var(--muted);font-size:.58em}
+    @media(max-width:760px){body{overflow:auto}.deck{height:auto;min-height:100dvh;padding:12px}.slide{height:auto;min-height:88dvh;padding:28px 22px 60px;border-radius:6px}.cols,.cols.three,.checks{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.art{grid-template-columns:1fr 1fr}.art .bg{grid-column:span 2}.controls{bottom:8px}.foot{bottom:14px}}
+    @media print{body{overflow:visible;background:#fff;color:#172033;font-size:18pt}.top,.controls{display:none!important}.deck{display:block;height:auto;padding:0}.slide,.slide.active{display:flex!important;width:100%;height:100vh;min-height:100vh;break-after:page;page-break-after:always;border:0;border-radius:0;box-shadow:none;background:#fff;color:#172033;padding:45px}.card,.step,.checks div{background:#f7f8fa;border-color:#d5dbe2;color:#172033}.subtle,.step span,.foot{color:#46566c}.kicker{color:#a84f32}h3,.step b{color:#263b4d}.art img{background:#f4f6f8}}
+  </style>
+</head>
+<body>
+<div class="top"><div class="progress" id="progress"></div></div>
+<main class="deck" aria-live="polite">
+  <section class="slide active" data-title="Missão Marte">
+    <span class="num">01 / 08</span><div class="kicker">Projeto Integrador · Unifor</div><h1>Missão<br>Marte</h1><p class="lead">Evolução de um jogo de console para uma aplicação com interface gráfica, ranking online e suporte a dispositivos móveis.</p><p><span class="tag">Java</span><span class="tag">libGDX</span><span class="tag">Spring Boot</span><span class="tag">Android</span></p><p class="subtle"><strong>Integrantes:</strong> Isabella Gaspar Anton · Anderson Herculano de Lima · Rafaele Gomes</p><div class="foot">Use as setas do teclado para navegar</div>
+  </section>
+  <section class="slide" data-title="A evolução em fases">
+    <span class="num">02 / 08</span><div class="kicker">Evolução do projeto</div><h2>Uma base.<br><span class="accent">Novas capacidades.</span></h2>
+    <div class="timeline"><div class="step"><b>0 — Console</b><span>Jogo inicial e regras</span></div><div class="step"><b>1–2 — Estrutura</b><span>Refatoração e Gradle</span></div><div class="step"><b>3–4 — Visual</b><span>libGDX, telas, sprites, áudio e HUD</span></div><div class="step"><b>5–6 — Conectado</b><span>Servidor, ranking e Android</span></div></div>
+    <div class="card" style="margin-top:16px"><h3>Fase 7 — evolução livre</h3><p>Modo em tempo real, disparos, perseguidor e interface adaptável. O modo clássico continua disponível.</p></div>
+  </section>
+  <section class="slide" data-title="Arquitetura">
+    <span class="num">03 / 08</span><div class="kicker">Organização do software</div><h2>Regras separadas<br>da apresentação.</h2>
+    <div class="cols three"><article class="card"><h3>Core</h3><p>Domínio e aplicação contêm as regras. Telas recebem ações e desenham o estado do jogo.</p></article><article class="card"><h3>Dois clientes</h3><p>Desktop e Android usam o código compartilhado e adaptam entrada e inicialização à plataforma.</p></article><article class="card"><h3>Servidor</h3><p>API REST separada para contas e ranking. O modo convidado mantém o ranking local.</p></article></div>
+    <p><span class="tag">Strategy</span><span class="tag">Repository</span><span class="tag">Facade</span><span class="tag">DTO</span></p>
+  </section>
+  <section class="slide" data-title="Arte e identidade">
+    <span class="num">04 / 08</span><div class="kicker">Arte e identidade visual</div><h2>Marte ao fundo.<br><span class="pink">A equipe em cena.</span></h2>
+    <div class="art"><figure><img class="bg" src="../cliente/core/assets/imagens/fundo-marte-ia.png" alt="Fundo espacial com horizonte marciano"><figcaption>Fundo original criado para o jogo</figcaption></figure><figure><img src="../cliente/core/assets/imagens/nave-isabela.png" alt="Nave do jogo"><figcaption>Nave</figcaption></figure><figure><img src="../cliente/core/assets/imagens/asteroide-isabela.png" alt="Asteroide do jogo"><figcaption>Asteroide</figcaption></figure><figure><img src="../cliente/core/assets/imagens/passageiro-astronauta-1-isabela.png" alt="Astronauta passageiro"><figcaption>Passageiro astronauta</figcaption></figure></div>
+    <p class="subtle">A nave, o asteroide, o inimigo e o passageiro reutilizam as artes escolhidas pela equipe na Fase 6. Créditos e origem: <a href="arte-e-creditos.md">arte-e-creditos.md</a>.</p>
+  </section>
+  <section class="slide" data-title="Demonstração do jogo">
+    <span class="num">05 / 08</span><div class="kicker">Demonstração do jogo · até 3 minutos</div><h2>Vamos decolar?</h2>
+    <div class="checks"><div><b>1 · Menu</b><br>Apontar opções e controles.</div><div><b>2 · Modo clássico</b><br>Iniciar partida e mostrar a nave, mapa e HUD.</div><div><b>3 · Tempo real</b><br>Mostrar movimento, pausa e retomada.</div><div><b>4 · Ação</b><br>Disparar, demonstrar munição e perseguidor.</div><div><b>5 · Fechamento</b><br>Mostrar passageiros, pontuação ou tela final.</div><div><b>Plano B</b><br>Se algo falhar, usar captura de tela e explicar o comportamento esperado.</div></div>
+  </section>
+  <section class="slide" data-title="Servidor e Android">
+    <span class="num">06 / 08</span><div class="kicker">Servidor e Android</div><h2>Ranking global.<br><span class="accent">Jogo no celular.</span></h2>
+    <div class="cols"><article class="card"><h3>Servidor · Fase 5</h3><p>Contas e operações de ranking por API. Os dados de conta usam autenticação; os resultados dependem da disponibilidade do servidor.</p><p class="subtle">Tópicos: saúde da API · login · ranking</p></article><article class="card"><h3>Android · Fase 6</h3><p>O mesmo core do jogo; controles de toque e configuração do endereço do servidor.</p><p class="subtle">Tópicos: APK instalado · controles de toque · conexão com servidor</p></article></div>
+  </section>
+  <section class="slide" data-title="Qualidade e testes">
+    <span class="num">07 / 08</span><div class="kicker">Confiabilidade e limites</div><h2>Testar também<br>é parte do jogo.</h2>
+    <div class="cols"><article class="card"><h3>Cliente desktop</h3><p>208 testes aprovados · 0 falhas, conforme execução registrada no projeto.</p></article><article class="card"><h3>Servidor</h3><p>2 testes aprovados · 0 falhas, conforme execução registrada no projeto.</p></article><article class="card"><h3>Jogo no computador</h3><p>Execução desktop e carregamento dos recursos gráficos documentados.</p></article><article class="card"><h3>Android</h3><p>APK de depuração instalado no celular; validar novamente o fluxo completo durante a apresentação.</p></article></div>
+    <p class="subtle">Tópicos: testes automatizados · demonstração manual · limites que ainda precisam de validação.</p>
+  </section>
+  <section class="slide" data-title="Conclusão">
+    <span class="num">08 / 08</span><div class="kicker">Conclusão</div><h2>Uma missão.<br><span class="accent">Várias etapas.</span></h2>
+    <p class="lead">O projeto conecta fundamentos de orientação a objetos, arquitetura, interface gráfica, serviços e experiência multiplataforma.</p>
+    <div class="card"><h3>Fechamento</h3><p>Retomar as principais etapas do projeto, apresentar os resultados registrados e esclarecer as limitações da versão atual.</p></div><p style="font-size:1.2em;color:var(--mars)">Perguntas?</p>
+  </section>
+</main>
+<nav class="controls" aria-label="Controles da apresentação"><button id="prev" aria-label="Slide anterior">←</button><span id="counter">1 / 8</span><button id="next" aria-label="Próximo slide">→</button><button id="full">Tela cheia</button></nav>
+<script>
+  const slides=[...document.querySelectorAll('.slide')],counter=document.getElementById('counter'),progress=document.getElementById('progress');let index=0;
+  function show(i){index=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>s.classList.toggle('active',n===index));counter.textContent=`${index+1} / ${slides.length}`;progress.style.width=`${(index+1)/slides.length*100}%`;}
+  function move(d){show(index+d)}document.getElementById('prev').onclick=()=>move(-1);document.getElementById('next').onclick=()=>move(1);document.getElementById('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+  document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();move(1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();move(-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1)});show(0);
+</script>
+</body>
+</html>
