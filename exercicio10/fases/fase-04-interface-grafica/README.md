@@ -23,7 +23,7 @@ Use `-Dmissaomarte.semente=<número>` para escolher outra semente e `-Dmissaomar
 
 - Menu: `1` nova partida, `2` ranking, `3` limpar ranking, `4` sair; `M` alterna o áudio.
 - Nova partida: digite o nome, use as setas para escolher a dificuldade, `Enter` inicia e `Esc` retorna.
-- Partida: `W/A/S/D` ou setas movem, `E` ou `C` embarcam, `Q` ou `Esc` abortam; `M` alterna o áudio.
+- Partida: `W/A/S/D` ou setas movem e orientam a nave, `E` ou `C` embarcam, `Q` ou `Esc` abortam; `M` alterna o áudio.
 - Fim: `Enter` abre o ranking após vitória ou volta ao menu após derrota.
 
 ## Recursos visuais e sonoros
@@ -32,6 +32,7 @@ Use `-Dmissaomarte.semente=<número>` para escolher outra semente e `-Dmissaomar
 - Base, demais passageiros, ícones do HUD, efeitos de brilho e explosão gerados localmente pelo projeto.
 - Efeitos de movimento, seleção, embarque, entrega, colisão, vitória e derrota, mais música em loop. O áudio pode ser desativado pela opção de execução ou tecla `M`.
 - O jogo mantém animação leve na propulsão e na base; os demais elementos ficam estáticos.
+- O mapa usa o céu estrelado por trás da grade espacial, sem o piso avermelhado anterior.
 
 ## Estrutura
 

@@ -11,6 +11,7 @@ A Fase 4 é um projeto Gradle separado no mesmo nível das Fases 0 a 7. Ela reap
 - O mapa mantém a grade e as posições do jogo por turnos, mas desenha texturas e sprites no lugar dos blocos e letras.
 - O HUD mostra vidas e lugares disponíveis com ícones, mantendo também pontuação, dificuldade, movimentos e mensagens.
 - As animações são limitadas à propulsão, ao pulso da base e a um breve efeito de colisão.
+- A nave e a propulsão acompanham a última direção de movimento; o piso vermelho foi removido para deixar o céu estrelado aparecer no mapa.
 - Os efeitos sonoros e a música são gerados localmente pelo projeto. A opção `missaomarte.semaudio` e a tecla `M` controlam o silêncio.
 
 ## Execução reproduzível

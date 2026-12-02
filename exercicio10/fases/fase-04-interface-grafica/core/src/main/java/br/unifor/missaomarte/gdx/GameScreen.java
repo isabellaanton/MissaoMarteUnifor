@@ -30,6 +30,7 @@ public final class GameScreen extends TelaBase {
     private boolean vitoriaRegistrada;
     private float tempoVisual;
     private float explosaoRestante;
+    private Direcao direcaoNave = Direcao.CIMA;
 
     public GameScreen(MissaoMarteGame jogo, String piloto, Dificuldade dificuldade) {
         super(jogo);
@@ -57,6 +58,7 @@ public final class GameScreen extends TelaBase {
                 }
                 Optional<Comando> comando = TecladoParaComando.converter(keycode);
                 if (comando.isEmpty()) return false;
+                comando.get().direcao().ifPresent(direcao -> direcaoNave = direcao);
                 mensagens.clear();
                 List<Evento> eventos = partida.processar(comando.get());
                 for (Evento evento : eventos) {
@@ -151,36 +153,25 @@ public final class GameScreen extends TelaBase {
     private void desenharMapa() {
         float c = geometria.tamanhoCelula(); Missao m = partida.getMissao(); Nave nave = m.getNave();
         jogo.batch().begin();
-        for (int y = limites.minY(); y <= limites.maxY(); y++) for (int x = limites.minX(); x <= limites.maxX(); x++) {
-            float px = geometria.xCanto(x), py = geometria.yCanto(y);
-            jogo.batch().draw(jogo.recursos().quadro(Imagem.TERRENO), px, py, c, c);
-        }
         jogo.batch().draw(jogo.recursos().quadro(Imagem.BASE, tempoVisual, 0.2f), geometria.xCanto(Missao.POUSO_X), geometria.yCanto(Missao.POUSO_Y), c, c);
         jogo.batch().draw(jogo.recursos().quadro(Imagem.BRILHO, tempoVisual, 0.22f), geometria.xCanto(Missao.POUSO_X), geometria.yCanto(Missao.POUSO_Y), c, c);
         for (Asteroide a : m.getAsteroides()) desenhar(Imagem.ASTEROIDE, a.getX(), a.getY(), c);
         for (Inimigo i : m.getInimigos()) jogo.batch().draw(jogo.recursos().quadro(Imagem.INIMIGO, tempoVisual, 0.35f), geometria.xCanto(i.getX()), geometria.yCanto(i.getY()), c, c);
         for (Passageiro p : m.getPassageiros()) desenhar(imagemPassageiro(p.getTipo()), p.getX(), p.getY(), c);
         float px = geometria.xCanto(nave.getX()), py = geometria.yCanto(nave.getY());
-        jogo.batch().draw(jogo.recursos().quadro(Imagem.PROPULSOR, tempoVisual, 0.15f), px, py - 4, c, c);
-        jogo.batch().draw(jogo.recursos().quadro(Imagem.NAVE), px, py, c, c);
+        float angulo = anguloDaNave();
+        jogo.batch().draw(jogo.recursos().quadro(Imagem.PROPULSOR, tempoVisual, 0.15f), px, py - 4, c / 2, c / 2, c, c, 1, 1, angulo);
+        jogo.batch().draw(jogo.recursos().quadro(Imagem.NAVE), px, py, c / 2, c / 2, c, c, 1, 1, angulo);
         if (explosaoRestante > 0f) jogo.batch().draw(jogo.recursos().quadro(Imagem.EXPLOSAO, 0.42f - explosaoRestante, 0.07f), px - 7, py - 7, c + 14, c + 14);
         jogo.batch().end();
-        ShapeRenderer formas = jogo.formas(); formas.begin(ShapeRenderer.ShapeType.Line); formas.setColor(new Color(0.18f, 0.12f, 0.1f, 0.55f));
+        ShapeRenderer formas = jogo.formas(); formas.begin(ShapeRenderer.ShapeType.Line); formas.setColor(new Color(0.48f, 0.68f, 0.84f, 0.48f));
         for (int y = limites.minY(); y <= limites.maxY(); y++) for (int x = limites.minX(); x <= limites.maxX(); x++) formas.rect(geometria.xCanto(x), geometria.yCanto(y), c, c);
         formas.end();
     }
 
     private Imagem imagemPassageiro(TipoPassageiro tipo) { switch (tipo) { case ENGENHEIRO: return Imagem.ENGENHEIRO; case ASTRONAUTA: return Imagem.ASTRONAUTA; default: return Imagem.PROFESSOR; } }
     private void desenhar(Imagem imagem, int x, int y, float tamanho) { jogo.batch().draw(jogo.recursos().quadro(imagem), geometria.xCanto(x), geometria.yCanto(y), tamanho, tamanho); }
-
-    private char simboloEm(Missao m, int x, int y) {
-        if (m.getNave().estaEm(x, y)) return '@';
-        for (Passageiro p : m.getPassageiros()) if (p.estaEm(x, y)) return p.getTipo() == TipoPassageiro.ENGENHEIRO ? 'E' : p.getTipo() == TipoPassageiro.ASTRONAUTA ? 'T' : 'P';
-        for (Asteroide a : m.getAsteroides()) if (a.estaEm(x, y)) return '#';
-        for (Inimigo i : m.getInimigos()) if (i.estaEm(x, y)) return 'X';
-        if (x == Missao.POUSO_X && y == Missao.POUSO_Y) return 'L';
-        return '.';
-    }
+    private float anguloDaNave() { switch (direcaoNave) { case DIREITA: return -90; case BAIXO: return 180; case ESQUERDA: return 90; default: return 0; } }
     private void texto(float x, float y, String valor) { jogo.fonte().draw(jogo.batch(), valor, x, y); }
 }
 
