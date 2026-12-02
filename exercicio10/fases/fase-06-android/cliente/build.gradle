@@ -1,0 +1,13 @@
+ext {
+    gdxVersion = '1.12.1'
+}
+
+subprojects {
+    group = 'br.unifor'
+    version = '1.0'
+    if (name != 'android') {
+        apply plugin: 'java'
+        java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }
+        tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+    }
+}

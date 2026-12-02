@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application' version '8.6.1'
+}
+
+def servidorPadrao = providers.gradleProperty('servidorPadrao').orElse('http://localhost:8080').get()
+def androidCompileSdk = providers.gradleProperty('androidCompileSdk').orElse('35').get().toInteger()
+def androidNatives = configurations.create('androidNatives')
+def nativesByAbi = [
+        'armeabi-v7a': 'natives-armeabi-v7a',
+        'arm64-v8a'  : 'natives-arm64-v8a',
+        'x86'        : 'natives-x86',
+        'x86_64'     : 'natives-x86_64'
+]
+
+def generatedJniLibs = layout.buildDirectory.dir('generated/jniLibs')
+
+tasks.register('extractAndroidNatives') {
+    inputs.files(androidNatives)
+    outputs.dir(generatedJniLibs)
+    doLast {
+        nativesByAbi.each { abi, classifier ->
+            def archive = androidNatives.files.find { it.name.contains(classifier) }
+            if (archive == null) throw new GradleException("Biblioteca nativa ausente para ABI ${abi} (${classifier}).")
+            copy {
+                from zipTree(archive)
+                include 'libgdx.so'
+                into new File(generatedJniLibs.get().asFile, abi)
+            }
+        }
+    }
+}
+
+android {
+    namespace 'br.unifor.missaomarte.android'
+    compileSdk androidCompileSdk
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'br.unifor.missaomarte.android'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        buildConfigField 'String', 'SERVIDOR_PADRAO', '"' + servidorPadrao.replace('\\', '\\\\').replace('"', '\\"') + '"'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+    sourceSets.main.assets.srcDirs = [rootProject.file('core/assets')]
+    sourceSets.main.jniLibs.srcDir(generatedJniLibs)
+    packaging { resources.excludes += ['META-INF/AL2.0', 'META-INF/LGPL2.1'] }
+}
+
+tasks.named('preBuild').configure { dependsOn tasks.named('extractAndroidNatives') }
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
+    nativesByAbi.each { abi, classifier ->
+        add('androidNatives', "com.badlogicgames.gdx:gdx-platform:$gdxVersion:$classifier")
+    }
+}

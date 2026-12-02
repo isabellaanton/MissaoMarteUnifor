@@ -1,0 +1,22 @@
+apply plugin: 'application'
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+}
+
+application { mainClass = 'br.unifor.missaomarte.lwjgl3.Lwjgl3Launcher' }
+
+sourceSets.main.resources.srcDirs += project(':core').file('assets')
+
+run {
+    workingDir = rootProject.projectDir
+    systemProperty 'missaomarte.semente', System.getProperty('missaomarte.semente', '')
+    systemProperty 'missaomarte.semaudio', System.getProperty('missaomarte.semaudio', 'false')
+    systemProperty 'missaomarte.servidor', System.getProperty('missaomarte.servidor', 'http://127.0.0.1:8080')
+    systemProperty 'missaomarte.toque', System.getProperty('missaomarte.toque', 'false')
+    if (System.getProperty('os.name').toLowerCase().contains('mac')) {
+        jvmArgs '-XstartOnFirstThread'
+    }
+}
