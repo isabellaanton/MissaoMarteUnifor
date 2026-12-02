@@ -1,0 +1,7 @@
+.gradle/
+build/
+**/build/
+servidor/dados/
+*.mv.db
+*.trace.db
+cliente/ranking.json

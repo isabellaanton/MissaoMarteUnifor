@@ -1,0 +1,11 @@
+package br.unifor.missaomarte.servidor;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class MissaoMarteServidorApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(MissaoMarteServidorApplication.class, args);
+    }
+}
