@@ -52,13 +52,13 @@
   </section>
   <section class="slide" data-title="Qualidade e testes">
     <span class="num">07 / 08</span><div class="kicker">Confiabilidade e limites</div><h2>Testar também<br>é parte do jogo.</h2>
-    <div class="cols"><article class="card"><h3>Cliente desktop</h3><p>208 testes aprovados · 0 falhas, conforme execução registrada no projeto.</p></article><article class="card"><h3>Servidor</h3><p>2 testes aprovados · 0 falhas, conforme execução registrada no projeto.</p></article><article class="card"><h3>Jogo no computador</h3><p>Execução desktop e carregamento dos recursos gráficos documentados.</p></article><article class="card"><h3>Android</h3><p>APK de depuração instalado no celular; validar novamente o fluxo completo durante a apresentação.</p></article></div>
-    <p class="subtle">Tópicos: testes automatizados · demonstração manual · limites que ainda precisam de validação.</p>
+    <div class="cols"><article class="card"><h3>Regras do jogo</h3><p>Os testes do cliente cobrem movimentos, colisões, embarque, tiro e avanço do modo em tempo real.</p></article><article class="card"><h3>Servidor</h3><p>Os testes verificam cadastro, autenticação e operações de ranking, incluindo validações das requisições.</p></article><article class="card"><h3>Build e desktop</h3><p>O projeto compila com Gradle e a partida pode ser demonstrada no computador nos modos clássico e dinâmico.</p></article><article class="card"><h3>Android</h3><p>O APK de depuração foi gerado. Confirmem no aparelho a instalação e os controles desta versão antes de apresentar.</p></article></div>
+    <p class="subtle">Na demonstração, mostrem uma regra funcionando e expliquem que os testes automatizados ajudam a verificar o comportamento sem depender das telas.</p>
   </section>
   <section class="slide" data-title="Conclusão">
     <span class="num">08 / 08</span><div class="kicker">Conclusão</div><h2>Uma missão.<br><span class="accent">Várias etapas.</span></h2>
-    <p class="lead">O projeto conecta fundamentos de orientação a objetos, arquitetura, interface gráfica, serviços e experiência multiplataforma.</p>
-    <div class="card"><h3>Fechamento</h3><p>Retomar as principais etapas do projeto, apresentar os resultados registrados e esclarecer as limitações da versão atual.</p></div><p style="font-size:1.2em;color:var(--mars)">Perguntas?</p>
+    <p class="lead">Na Fase 7, ampliamos o jogo preservando o modo clássico e a separação entre regras e interface.</p>
+    <div class="cols"><article class="card"><h3>Melhorias no jogo</h3><p>Modo dinâmico em tempo real, disparo com munição limitada, inimigo perseguidor e layout que se adapta a telas retrato e paisagem.</p></article><article class="card"><h3>Arquitetura</h3><p>As regras ficam no domínio e na aplicação, sem depender do libGDX. As telas recebem ações e desenham o estado; desktop e Android reutilizam o mesmo núcleo.</p></article><article class="card"><h3>Como estendemos</h3><p>Strategy permite trocar o comportamento dos inimigos. O avanço do tempo é controlado pela aplicação, facilitando testar as regras sem abrir uma janela.</p></article></div><p style="font-size:1.2em;color:var(--mars)">Perguntas?</p>
   </section>
 </main>
 <nav class="controls" aria-label="Controles da apresentação"><button id="prev" aria-label="Slide anterior">←</button><span id="counter">1 / 8</span><button id="next" aria-label="Próximo slide">→</button><button id="full">Tela cheia</button></nav>
