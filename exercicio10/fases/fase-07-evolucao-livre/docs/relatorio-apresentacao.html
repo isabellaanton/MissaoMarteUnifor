@@ -34,7 +34,7 @@
   </section>
   <section class="slide" data-title="Arquitetura">
     <span class="num">03 / 08</span><div class="kicker">Organização do software</div><h2>Regras separadas<br>da apresentação.</h2>
-    <div class="cols three"><article class="card"><h3>Core</h3><p>Domínio e aplicação contêm as regras. Telas recebem ações e desenham o estado do jogo.</p></article><article class="card"><h3>Dois clientes</h3><p>Desktop e Android usam o código compartilhado e adaptam entrada e inicialização à plataforma.</p></article><article class="card"><h3>Servidor</h3><p>API REST separada para contas e ranking. O modo convidado mantém o ranking local.</p></article></div>
+    <div class="cols three"><article class="card"><h3>Core do jogo</h3><p>Domínio e aplicação guardam estado e regras: movimento, colisão, embarque, tiro e tempo real. Não dependem do libGDX.</p></article><article class="card"><h3>Apresentação</h3><p>As telas recebem as ações do jogador e desenham o estado. Desktop e Android reutilizam o core, adaptando controles e inicialização.</p></article><article class="card"><h3>Servidor separado</h3><p>O cliente conversa com uma API REST para contas e ranking. DTOs definem os dados trocados; Repository isola o acesso aos dados.</p></article></div>
     <p><span class="tag">Strategy</span><span class="tag">Repository</span><span class="tag">Facade</span><span class="tag">DTO</span></p>
   </section>
   <section class="slide" data-title="Arte e identidade">
@@ -48,7 +48,7 @@
   </section>
   <section class="slide" data-title="Servidor e Android">
     <span class="num">06 / 08</span><div class="kicker">Servidor e Android</div><h2>Ranking global.<br><span class="accent">Jogo no celular.</span></h2>
-    <div class="cols"><article class="card"><h3>Servidor · Fase 5</h3><p>Contas e operações de ranking por API. Os dados de conta usam autenticação; os resultados dependem da disponibilidade do servidor.</p><p class="subtle">Tópicos: saúde da API · login · ranking</p></article><article class="card"><h3>Android · Fase 6</h3><p>O mesmo core do jogo; controles de toque e configuração do endereço do servidor.</p><p class="subtle">Tópicos: APK instalado · controles de toque · conexão com servidor</p></article></div>
+    <div class="cols"><article class="card"><h3>O que é o servidor?</h3><p>É um programa independente em Spring Boot. O jogo envia pedidos HTTP à API REST para criar conta, entrar e registrar partidas; o servidor mantém usuários e resultados no banco H2.</p><p class="subtle">Senhas ficam como hash; operações da conta usam token. O servidor não valida se a pontuação enviada pelo cliente é legítima.</p></article><article class="card"><h3>Como o jogo usa</h3><p>O cliente pode consultar ranking global e histórico quando há conexão. Se o servidor estiver fora do ar, ainda dá para jogar como convidado e usar o ranking local.</p><p class="subtle">Android compartilha o mesmo core, usa controles por toque e permite configurar o endereço do servidor.</p></article></div>
   </section>
   <section class="slide" data-title="Qualidade e testes">
     <span class="num">07 / 08</span><div class="kicker">Confiabilidade e limites</div><h2>Testar também<br>é parte do jogo.</h2>
